@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 const VERSION_STORAGE_KEY = "haiti-nursing-app-version";
+const BUILD_VERSION = process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA;
 const RELOAD_GUARD_KEY = "haiti-nursing-version-reload";
 
 export default function PWARegister() {
@@ -32,7 +33,8 @@ export default function PWARegister() {
         const previousVersion = localStorage.getItem(VERSION_STORAGE_KEY);
         localStorage.setItem(VERSION_STORAGE_KEY, version);
 
-        if (previousVersion && previousVersion !== version) {
+        const loadedVersion = BUILD_VERSION || previousVersion;
+        if (loadedVersion && loadedVersion !== version) {
           const reloadGuard = sessionStorage.getItem(RELOAD_GUARD_KEY);
           if (reloadGuard === version) return;
 
@@ -112,6 +114,7 @@ export default function PWARegister() {
       };
 
       updateConnection();
+      window.addEventListener("pageshow", onVisibilityChange);
       window.addEventListener("online", updateConnection);
       window.addEventListener("offline", updateConnection);
       document.addEventListener("visibilitychange", onVisibilityChange);
@@ -119,6 +122,7 @@ export default function PWARegister() {
       return () => {
         if (timer) window.clearTimeout(timer);
         window.clearTimeout(clearReloadFlag);
+        window.removeEventListener("pageshow", onVisibilityChange);
         window.removeEventListener("online", updateConnection);
         window.removeEventListener("offline", updateConnection);
         document.removeEventListener("visibilitychange", onVisibilityChange);

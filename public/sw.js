@@ -1,4 +1,4 @@
-const CACHE_NAME = "haiti-nursing-exam-prep-v6-hn-brand";
+const CACHE_NAME = "haiti-nursing-exam-prep-v7-cours-reference";
 const OFFLINE_URL = "/hors-connexion";
 const APP_SHELL = ["/", "/connexion", OFFLINE_URL, "/manifest.webmanifest", "/pwa-icon.svg", "/pwa-icon-maskable.svg", "/hn-logo.svg"];
 
