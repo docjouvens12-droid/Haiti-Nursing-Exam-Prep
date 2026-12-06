@@ -1,0 +1,68 @@
+.section {
+  background: #fff;
+  border: 1px solid #dfe6f0;
+  border-radius: 18px;
+  color: #334155;
+  margin-bottom: 22px;
+  min-width: 0;
+  padding: clamp(12px, 3vw, 22px);
+}
+
+.section h2 {
+  color: #0b1f59;
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+.group + .group {
+  border-top: 1px solid #dfe6f0;
+  margin-top: 18px;
+  padding-top: 16px;
+}
+
+.group p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 10px;
+}
+
+.group table {
+  border-collapse: collapse;
+  font-size: 14px;
+  width: 100%;
+}
+
+.group caption {
+  color: #0b1f59;
+  font-size: 16px;
+  font-weight: 700;
+  padding-bottom: 8px;
+  text-align: left;
+}
+
+.group th,
+.group td {
+  border-bottom: 1px solid #dfe6f0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  padding: 8px clamp(5px, 2vw, 12px);
+  text-align: left;
+  vertical-align: top;
+}
+
+.group thead {
+  background: #eef6ff;
+  color: #0b1f59;
+}
+
+.sources {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.sources a {
+  color: #1748b7;
+  text-decoration: underline;
+}
