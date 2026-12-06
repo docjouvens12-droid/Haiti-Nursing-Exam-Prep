@@ -1,3 +1,4 @@
+import CourseReferenceTables from "@/components/CourseReferenceTables";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -58,6 +59,8 @@ export default async function SystemeCoursPage({ params }: { params: Promise<{ s
         <h2 style={{ color: "#0b1f59", margin: "0 0 12px", fontSize: 23 }}>Bref rappel d’anatomie et de physiologie</h2>
         {systeme.rappel.map((texte) => <p key={texte} style={{ color: "#334155", lineHeight: 1.72, margin: "0 0 10px" }}>{texte}</p>)}
       </section>
+
+      <CourseReferenceTables chapitre={slug} />
       {!moduleSpecial && <SystemAnatomyDiagrams systeme={slug} />}
       <div style={{ display: "grid", gap: 18 }}>
         {pathologies.map((pathologie, index) => (
