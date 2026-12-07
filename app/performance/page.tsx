@@ -1,3 +1,5 @@
+import StudyPlan from "@/components/StudyPlan";
+import { courseForTopic, practiceForTopic } from "@/lib/study-review";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -24,7 +26,7 @@ export default async function PerformancePage() {
   const [{ data: reponses }, { data: sessions }] = await Promise.all([
     supabase
       .from("user_answers")
-      .select(`correcte,answered_at,question_id,questions(categorie,sous_categorie)`)
+      .select(`correcte,reponse_choisie,answered_at,question_id,questions(categorie,sous_categorie)`)
       .eq("user_id", userId)
       .order("answered_at", { ascending: false })
       .limit(5000),
@@ -64,6 +66,24 @@ export default async function PerformancePage() {
     if ((r as any).correcte) topic.bonnes += 1;
     thematiques.set(key, topic);
   }
+
+  const latestByQuestion = new Map<string, { categorie: string; thematique: string; correcte: boolean }>();
+  for (const row of reponses ?? []) {
+    const question = Array.isArray(row.questions) ? row.questions[0] : row.questions;
+    if (!row.reponse_choisie || !row.question_id || !question?.categorie || !question?.sous_categorie || latestByQuestion.has(row.question_id)) continue;
+    latestByQuestion.set(row.question_id, { categorie: question.categorie, thematique: question.sous_categorie, correcte: row.correcte });
+  }
+  const topics = new Map<string, Stat & { categorie: string; thematique: string }>();
+  for (const row of latestByQuestion.values()) {
+    const key = JSON.stringify([row.categorie, row.thematique]);
+    const count = topics.get(key) ?? { categorie: row.categorie, thematique: row.thematique, total: 0, bonnes: 0 };
+    count.total += 1;
+    count.bonnes += Number(row.correcte);
+    topics.set(key, count);
+  }
+  const priorites = [...topics.values()]
+    .filter((topic) => topic.total >= 3 && topic.total - topic.bonnes >= 2)
+    .sort((a,b) => a.bonnes/a.total - b.bonnes/b.total || b.total - a.total).slice(0, 3);
 
   const progression = [...categories.entries()]
     .map(([categorie, value]) => ({ categorie, total: value.total, taux: value.total ? Math.round((value.bonnes / value.total) * 100) : 0 }))
@@ -105,6 +125,19 @@ export default async function PerformancePage() {
             <div className="performance-metric"><span>Moyenne examens</span><strong>{moyenneExamens}%</strong><small>Calculée sur les sessions récentes</small></div>
           </div>
 
+          <section className="performance-panel" style={{marginBottom:18}}>
+            <h2>À réviser en priorité</h2>
+            {priorites.length ? priorites.map((topic) => (
+              <div key={JSON.stringify([topic.categorie, topic.thematique])} className="performance-subject">
+                <strong>{topic.thematique}<small>{topic.total - topic.bonnes} erreurs sur {topic.total} questions distinctes</small></strong>
+                <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
+                  <Link href={courseForTopic(topic.categorie, topic.thematique)}>Voir le cours</Link>
+                  <Link href={practiceForTopic(topic.categorie, topic.thematique)}>Faire jusqu’à 10 questions</Link>
+                </div>
+              </div>
+            )) : <p>Répondez à plusieurs questions par thématique pour obtenir des priorités de révision.</p>}
+          </section>
+          <StudyPlan storageKey={`hn-study-plan:${userId}`} practiceHref={priorites.length ? practiceForTopic(priorites[0].categorie, priorites[0].thematique) : "/pratique?nombre=10"} />
           <div className="performance-grid">
             <section className="performance-panel">
               <h2>Maîtrise par catégorie</h2>

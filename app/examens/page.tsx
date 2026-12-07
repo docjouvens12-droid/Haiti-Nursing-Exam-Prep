@@ -1,3 +1,4 @@
+import { examBankLabel } from "@/lib/study-review";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -109,7 +110,7 @@ export default async function Examens() {
 
           <section className="exam-bank-section exam-section">
             <div className="exam-section-heading exam-bank-heading">
-              <div><span className="exam-section-number">02</span><div><span className="exam-eyebrow">Préparation historique</span><h2>Examens d’État reconstitués</h2><p>Banques 2010–2023 conçues pour la préparation. Elles ne sont pas présentées comme des questionnaires officiels du MSPP/DFPSS.</p></div></div>
+              <div><span className="exam-section-number">02</span><div><span className="exam-eyebrow">Préparation historique</span><h2>Banques de préparation</h2><p>La provenance est indiquée pour chaque banque.</p></div></div>
               <span className="exam-bank-count">{banques?.length ?? 0} examens</span>
             </div>
 
@@ -121,7 +122,7 @@ export default async function Examens() {
                   <article className="exam-bank-card" key={banque.id}>
                     <div className="exam-bank-card-top">
                       <span className="exam-bank-year">{banque.annee}</span>
-                      <span className="exam-bank-auth">Reconstitué</span>
+                      <span className="exam-bank-auth">{examBankLabel(banque.authenticite)}</span>
                     </div>
                     <h3>Examen {banque.annee}</h3>
                     <p>Préparation Examen d’État Haïtien</p>

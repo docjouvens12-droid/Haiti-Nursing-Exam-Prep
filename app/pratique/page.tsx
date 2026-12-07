@@ -1,3 +1,5 @@
+import { normalizedQuestion, questionStructureIssues } from "@/lib/question-quality";
+import { REVIEW_DELAY_MS } from "@/lib/study-review";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -15,6 +17,7 @@ type SearchParams = {
   statut?: string;
   chrono?: string;
   correction?: string;
+  reprise?: string;
 };
 
 type PracticeStatus = "toutes" | "nouvelles" | "incorrectes" | "favorites";
@@ -27,8 +30,8 @@ const SESSION_SIZES = [10, 25, 50, 100] as const;
 function sansDoublons(questions: any[], nombre: number) {
   const dejaVues = new Set<string>();
   return questions.filter((q) => {
-    const normalise = String(q.question || "").trim().toLocaleLowerCase("fr").replace(/\s+/g, " ");
-    if (!normalise || dejaVues.has(normalise)) return false;
+    const normalise = normalizedQuestion(q.question);
+    if (questionStructureIssues(q).length || dejaVues.has(normalise)) return false;
     dejaVues.add(normalise);
     return true;
   }).slice(0, nombre);
@@ -81,7 +84,26 @@ export default async function Pratique({ searchParams }: { searchParams: Promise
 
   let questions: any[] = [];
 
-  if (statutSelectionne === "toutes") {
+  if (statutSelectionne === "incorrectes" && params.reprise === "oui") {
+    const { data } = await supabase.from("user_answers")
+      .select("question_id,correcte,answered_at,questions(id,annee,categorie,sous_categorie,question,option_a,option_b,option_c,option_d,bonne_reponse,explication)")
+      .eq("user_id", userId).order("answered_at", { ascending:false }).limit(1000);
+    const seen = new Set<string>();
+    const overdue: { question: NonNullable<typeof data>[number]["questions"]; answeredAt: number }[] = [];
+    for (const row of data ?? []) {
+      if (seen.has(row.question_id)) continue;
+      seen.add(row.question_id);
+      const question = Array.isArray(row.questions) ? row.questions[0] : row.questions;
+      const answeredAt = Date.parse(row.answered_at);
+      if (!question || row.correcte || !(answeredAt <= Date.now() - REVIEW_DELAY_MS)) continue;
+      if (categorieSelectionnee && question.categorie !== categorieSelectionnee) continue;
+      if (sousCategorieSelectionnee && question.sous_categorie !== sousCategorieSelectionnee) continue;
+      if (anneeSelectionnee && String(question.annee) !== anneeSelectionnee) continue;
+      overdue.push({ question: row.questions, answeredAt });
+    }
+    questions = overdue.sort((a,b) => a.answeredAt - b.answeredAt)
+      .map(({question}) => Array.isArray(question) ? question[0] : question);
+  } else if (statutSelectionne === "toutes") {
     const { data } = await applyScope(
       supabase
         .from("questions")
@@ -130,9 +152,9 @@ export default async function Pratique({ searchParams }: { searchParams: Promise
   const categoriesSupplementaires = categoriesExistantes.filter((categorie) => !CATEGORIES_QUESTIONS.includes(categorie as any)).sort((a, b) => a.localeCompare(b, "fr"));
   const categories = [...categoriesPrincipales, ...categoriesSupplementaires];
   const annees = Array.from(new Set((anneesData ?? []).map((x) => x.annee).filter(Boolean))).sort((a, b) => Number(b) - Number(a));
-  const statutLabel = PRACTICE_STATUSES.find((item) => item.value === statutSelectionne)?.label ?? "Toutes les questions";
+  const statutLabel = statutSelectionne === "incorrectes" && params.reprise === "oui" ? "Erreurs à reprendre après 3 jours" : PRACTICE_STATUSES.find((item) => item.value === statutSelectionne)?.label ?? "Toutes les questions";
   const correctionLabel = modeCorrection === "immediate" ? "Après chaque question" : "À la fin de la série";
-  const cleGroupe = `${categorieSelectionnee || "toutes"}-${sousCategorieSelectionnee || "toutes"}-${anneeSelectionnee || "toutes"}-${statutSelectionne}-${nombreQuestions}-${chronometreActif ? "chrono" : "libre"}-${modeCorrection}`;
+  const cleGroupe = `${params.reprise === "oui" ? "reprise-" : ""}${categorieSelectionnee || "toutes"}-${sousCategorieSelectionnee || "toutes"}-${anneeSelectionnee || "toutes"}-${statutSelectionne}-${nombreQuestions}-${chronometreActif ? "chrono" : "libre"}-${modeCorrection}`;
 
   return (
     <div className="practice-shell">
