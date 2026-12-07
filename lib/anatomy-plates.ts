@@ -5,6 +5,7 @@ type Plate = {
   author?: string;
   licence?: "3.0" | "4.0" | "CC0" | "BY-SA 4.0" | "PD";
   description: string;
+  crop?: readonly [left: number, top: number, width: number, height: number];
   terms: readonly (readonly [string, string, number, number])[];
 };
 
@@ -99,6 +100,35 @@ const plates: Record<string, Plate> = {
 
 };
 
+type BonePoint = readonly [label: string, x: number, y: number];
+
+function skeletonRegion(id: string, title: string, description: string, crop: NonNullable<Plate["crop"]>, points: BonePoint[]): Plate {
+  const [left, top, width, height] = crop;
+  return {
+    ...plates.squelette, id, title, description, crop,
+    terms: points.map(([label, x, y]) => [label, label, (x - left) / width * 100, (y - top) / height * 100]),
+  };
+}
+
+const skeletonRegions = [
+  skeletonRegion("os-tete-cou", "Os de la tête et du cou",
+    "Le crâne protège l’encéphale. La mandibule forme la mâchoire inférieure. Les vertèbres cervicales soutiennent la tête.",
+    [10, 16, 572, 260], [["Crâne", 362, 96], ["Mandibule", 363, 211], ["Vertèbres cervicales", 362, 253]]),
+  skeletonRegion("os-dos-thorax", "Colonne vertébrale et cage thoracique",
+    "Les vertèbres thoraciques s’articulent avec les côtes. En avant, les côtes sont reliées au sternum directement ou indirectement pour la plupart.",
+    [16, 228, 626, 358], [["Vertèbres thoraciques", 362, 270], ["Sternum", 359, 347], ["Côtes", 443, 391], ["Vertèbres lombaires", 359, 522]]),
+  skeletonRegion("os-bras-main", "Os de l’épaule, du bras et de la main",
+    "L’humérus forme le bras. Dans la position anatomique, le radius est du côté du pouce et l’ulna du côté de l’auriculaire.",
+    [397, 243, 356, 639], [["Clavicule", 430, 269], ["Scapula (omoplate)", 469, 321], ["Humérus", 553, 513], ["Ulna (cubitus)", 561, 587], ["Radius", 595, 610], ["Os du carpe", 610, 741], ["Métacarpiens", 623, 777], ["Phalanges", 656, 835]]),
+  skeletonRegion("os-bassin", "Os du bassin",
+    "Le bassin osseux comprend les deux os coxaux, le sacrum et le coccyx.",
+    [24, 564, 494, 190], [["Ilion (partie supérieure de l’os coxal)", 428, 639], ["Sacrum", 355, 663], ["Coccyx", 360, 689]]),
+  skeletonRegion("os-jambe-pied", "Os de la cuisse, de la jambe et du pied",
+    "Le fémur forme la cuisse. Dans la jambe, le tibia est médial et la fibula est latérale.",
+    [187, 755, 431, 733], [["Fémur", 411, 1000], ["Patella (rotule)", 413, 1060], ["Tibia", 400, 1114], ["Fibula (péroné)", 426, 1177], ["Os du tarse", 391, 1380], ["Métatarsiens", 424, 1406], ["Phalanges", 457, 1442]]),
+];
+
+
 const chapters: Record<string, string[]> = {
   cardiovasculaire: ["coupe", "coeur"], respiratoire: ["respiration", "alveoles"], neurologie: ["nerfs"],
   "gastro-intestinal": ["digestion"], renal: ["urinaire"], endocrinologie: ["endocrine"], hematologie: ["sang"],
@@ -111,12 +141,16 @@ const chapters: Record<string, string[]> = {
 };
 
 export function anatomyPlatesFor(chapter: string) {
-  return (chapters[chapter] ?? []).map(id => {
-    const plate = plates[id];
+  const chapterPlates = (chapters[chapter] ?? []).flatMap(id => (
+    chapter === "musculosquelettique-rhumatologie" && id === "squelette"
+      ? [plates[id], ...skeletonRegions]
+      : [plates[id]]
+  ));
+  return chapterPlates.map(plate => {
     const licence = plate.licence ?? "3.0";
     return {
       ...plate,
-      src: `/anatomie/${plate.id}.${plate.id === "reproduction" ? "svg" : "webp"}`,
+      src: `/anatomie/${plate.crop ? "squelette" : plate.id}.${plate.id === "reproduction" ? "svg" : "webp"}`,
       source: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(plate.filename)}`,
       licenceLabel: licence === "PD" ? "Domaine public" : licence === "CC0" ? "CC0 1.0" : licence === "BY-SA 4.0" ? "CC BY-SA 4.0" : `CC BY ${licence}`,
       licenceUrl: licence === "PD" ? "https://creativecommons.org/publicdomain/mark/1.0/" : licence === "CC0" ? "https://creativecommons.org/publicdomain/zero/1.0/" : licence === "BY-SA 4.0" ? "https://creativecommons.org/licenses/by-sa/4.0/" : `https://creativecommons.org/licenses/by/${licence}/`,

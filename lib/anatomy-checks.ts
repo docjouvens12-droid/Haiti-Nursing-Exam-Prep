@@ -75,6 +75,27 @@ const checks: Record<string, readonly [Check, Check]> = {
     ["Où se trouve le liquide synovial ?", ["Dans la moelle osseuse", "Dans la diaphyse", "Dans la cavité articulaire"], 2, "Le liquide de la cavité articulaire facilite le glissement des surfaces.", "Likid sinovyal la nan kavite jwenti a epi li ede sifas yo glise."],
   ],
 
+  "os-tete-cou": [
+    ["Quel os forme la mâchoire inférieure ?", ["Mandibule", "Clavicule", "Sternum"], 0, "Le repère 2 désigne la mandibule.", "Repè 2 a montre mandib la, zo machwè anba a."],
+    ["Quelles vertèbres se trouvent dans le cou ?", ["Thoraciques", "Cervicales", "Lombaires"], 1, "Les vertèbres cervicales, au repère 3, constituent la région du cou.", "Vèteb sèvikal yo nan kou a, nan repè 3 a."],
+  ],
+  "os-dos-thorax": [
+    ["Quel os se trouve au milieu de la cage thoracique, en avant ?", ["Fémur", "Sacrum", "Sternum"], 2, "Le sternum est au repère 2, sur la ligne médiane à l’avant du thorax.", "Estènòm nan se zo ki nan mitan pwatrin nan devan, nan repè 2 a."],
+    ["Où se situent les vertèbres lombaires ?", ["Sous les vertèbres thoraciques", "Au-dessus du crâne", "Dans le cou"], 0, "Le repère 4 montre la région lombaire, sous la région thoracique.", "Repè 4 la montre vèteb lonbè yo, anba vèteb torasik yo."],
+  ],
+  "os-bras-main": [
+    ["En position anatomique, quel os de l’avant-bras est du côté du pouce ?", ["Ulna", "Radius", "Humérus"], 1, "Le radius est au repère 5, du côté du pouce quand la paume est tournée vers l’avant.", "Radyis la sou bò pous la lè pla men an vire devan. Se repè 5 lan."],
+    ["Quels os sont situés entre le carpe et les phalanges ?", ["Clavicules", "Vertèbres", "Métacarpiens"], 2, "Les métacarpiens, au repère 7, forment le squelette de la paume.", "Metakapyen yo se zo pla men an, ant ponyèt la ak dwèt yo. Yo nan repè 7 la."],
+  ],
+  "os-bassin": [
+    ["Quel os se trouve au centre, entre les deux os coxaux, au-dessus du coccyx ?", ["Sacrum", "Fémur", "Tibia"], 0, "Le sacrum est montré au repère 2, entre les deux os coxaux.", "Sakwòm nan nan mitan de zo basen yo, nan repè 2 a."],
+    ["Quel petit os se situe sous le sacrum ?", ["Ilion", "Coccyx", "Sternum"], 1, "Le coccyx, au repère 3, se trouve à l’extrémité inférieure de la colonne.", "Koksis la anba sakwòm nan. Se repè 3 a."],
+  ],
+  "os-jambe-pied": [
+    ["Quel os est latéral dans la jambe ?", ["Tibia", "Fémur", "Fibula"], 2, "La fibula, au repère 4, est du côté externe de la jambe.", "Fibila a sou bò deyò janm nan, nan repè 4 la."],
+    ["Quels os forment le squelette des orteils ?", ["Phalanges", "Os du tarse", "Métatarsiens"], 0, "Les phalanges, au repère 7, sont les os des orteils.", "Falànj yo se zo zòtèy yo, nan repè 7 la."],
+  ],
+
 };
 
 export function anatomyChecksFor(plateId: string): CaseQuestionData[] {
