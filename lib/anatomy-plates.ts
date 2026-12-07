@@ -59,14 +59,37 @@ const plates: Record<string, Plate> = {
     description: "Vue frontale montrant les ovaires, les trompes, l’utérus et le col.",
     terms: [["Ovary", "Ovaire", 70, 52], ["Uterine tube", "Trompe utérine", 69, 46], ["Uterus", "Utérus", 50, 43], ["Cervix", "Col de l’utérus", 50, 67], ["Vagina", "Vagin", 50, 78]],
   },
+  placenta: {
+    id: "placenta", title: "Le placenta et la circulation fœtale", filename: "2139_Fetal_Circulation.jpg",
+    description: "Le placenta permet les échanges materno-fœtaux. Le sang fœtal rejoint le placenta par les artères ombilicales et revient au fœtus par la veine ombilicale.",
+    terms: [["Placenta", "Placenta", 77, 77], ["Umbilical arteries", "Artères ombilicales", 70, 69], ["Umbilical vein", "Veine ombilicale", 62, 73]],
+  },
+  osLong: {
+    id: "os-long", title: "Coupe d’un os long", filename: "603_Anatomy_of_a_Long_Bone.jpg", licence: "4.0",
+    description: "Les extrémités d’un os long sont les épiphyses. La diaphyse est la partie allongée qui les relie.",
+    terms: [["Proximal epiphysis", "Épiphyse proximale", 42, 10], ["Diaphysis", "Diaphyse", 41, 40], ["Articular cartilage", "Cartilage articulaire", 60, 5], ["Yellow bone marrow", "Moelle osseuse jaune", 41, 50]],
+  },
+  articulations: {
+    id: "articulations", title: "Les articulations synoviales et leurs mouvements", filename: "909_Types_of_Synovial_Joints.jpg",
+    description: "Six types d’articulations synoviales illustrés par des exemples du squelette.",
+    terms: [["Pivot joint", "Pivot : jonction entre C1 et C2", 18, 13], ["Hinge joint", "Charnière : coude", 10, 38], ["Saddle joint", "En selle : base du pouce", 24, 75], ["Plane joint", "Plane : os du tarse", 78, 74], ["Condyloid joint", "Ellipsoïde : poignet", 90, 44], ["Ball-and-socket joint", "Sphéroïde : hanche", 82, 11]],
+  },
+  peau: {
+    id: "peau", title: "Les couches de la peau", filename: "501_Structure_of_the_skin.jpg",
+    description: "L’épiderme et le derme forment la peau. L’hypoderme est le tissu sous-cutané situé sous le derme.",
+    terms: [["Epidermis", "Épiderme", 82, 26], ["Dermis", "Derme", 84, 47], ["Hypodermis", "Hypoderme", 82, 72], ["Hair follicle", "Follicule pileux", 29, 52], ["Eccrine sweat gland", "Glande sudoripare eccrine", 63, 71]],
+  },
+
 };
 
 const chapters: Record<string, string[]> = {
   cardiovasculaire: ["coupe", "coeur"], respiratoire: ["respiration", "alveoles"], neurologie: ["nerfs"],
   "gastro-intestinal": ["digestion"], renal: ["urinaire"], endocrinologie: ["endocrine"], hematologie: ["sang"],
-  "maternite/grossesse": ["reproduction"], "maternite/travail-accouchement": ["reproduction"],
+  "maternite/grossesse": ["reproduction", "placenta"], "maternite/travail-accouchement": ["reproduction"],
   "pediatrie/maladies-pediatriques": ["respiration"],
+  "musculosquelettique-rhumatologie": ["osLong", "articulations"], "fondements/soins-base": ["peau"],
   "fiche-121": ["coupe", "coeur"], "fiche-140": ["respiration", "alveoles"], "fiche-157": ["nerfs"],
+  "fiche-331": ["placenta"],
   "fiche-174": ["digestion"], "fiche-195": ["endocrine"], "fiche-210": ["urinaire"], "fiche-398": ["reproduction"],
 };
 

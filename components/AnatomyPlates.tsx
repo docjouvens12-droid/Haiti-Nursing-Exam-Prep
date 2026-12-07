@@ -1,3 +1,5 @@
+import { anatomyChecksFor } from "@/lib/anatomy-checks";
+import AnatomyCheck from "./AnatomyCheck";
 import { anatomyPlatesFor } from "@/lib/anatomy-plates";
 import AnatomyZoom from "./AnatomyZoom";
 import styles from "./AnatomyFigures.module.css";
@@ -32,6 +34,7 @@ export default function AnatomyPlates({ chapter }: { chapter: string }) {
         <AnatomyZoom title={plate.title}>{drawing}{legend}</AnatomyZoom>
         <p className={styles.note}>{plate.description}</p>
         {legend}
+        <AnatomyCheck questions={anatomyChecksFor(plate.id)} />
         <p className={styles.credit}>
           <a href={plate.source} target="_blank" rel="noreferrer">{plate.author} · Illustration annotée</a>
           {" · "}<a href={plate.licenceUrl} target="_blank" rel="noreferrer">{plate.licenceLabel}</a>

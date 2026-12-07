@@ -112,3 +112,4 @@
 }
 .legendMarker { flex: 0 0 22px; height: 22px; }
 .canvas .annotatedPlate { width: 100%; }
+.plateCheck { margin-top: 10px; border-top: 1px solid #dbe5f2; padding-top: 6px; }
