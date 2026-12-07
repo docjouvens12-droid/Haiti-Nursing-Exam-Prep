@@ -55,7 +55,7 @@ export default async function Page() {
       <section className="courses-hero">
         <div className="courses-eyebrow">Bibliothèque d’apprentissage</div>
         <h1>Cours & Révisions</h1>
-        <Link href="/cours-revisions/cas-cliniques">Pratiquer avec des cas cliniques</Link>
+        <Link className="course-cases-entry" href="/cours-revisions/cas-cliniques">Pratiquer avec des cas cliniques <span aria-hidden="true">→</span></Link>
         <p>Étudiez les notions essentielles des sciences infirmières grâce à des modules structurés, avec une progression enregistrée automatiquement pendant votre lecture.</p>
         <div className="courses-summary">
           <div><strong>{totalModules}</strong><span>modules disponibles</span></div>

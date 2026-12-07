@@ -1,23 +1,34 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { studyCases } from "@/lib/study-cases";
-import CaseQuestion from "@/components/CaseQuestion";
+import { caseSubjects, studyCases } from "@/lib/study-cases";
+import styles from "./clinical-cases.module.css";
 
 export default async function ClinicalCasesPage() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   if (!data?.claims?.sub) redirect("/connexion");
 
-  return <main style={{maxWidth:920,margin:"auto",padding:"26px 18px 100px"}}>
+  return <main className={styles.page}>
     <Link href="/cours-revisions">← Cours & Révisions</Link>
     <h1>Cas cliniques d’entraînement</h1>
-    {studyCases.map(item => <article key={item.title} style={{background:"#fff",border:"1px solid #dfe6f0",borderRadius:16,padding:18,marginBottom:18,color:"#0b1f59"}}>
-      <h2>{item.title}</h2>
-      <p>{item.context}</p>
-      {item.questions.map(question => <CaseQuestion key={question.prompt} question={question} />)}
-      <p><Link href={item.course}>Voir le cours</Link></p>
-      <p><a href={item.source} target="_blank" rel="noreferrer">Source clinique</a></p>
-    </article>)}
+    <p>{studyCases.length} cas · {studyCases.reduce((total, item) => total + item.questions.length, 0)} questions</p>
+    <div className={styles.subjects}>
+      {Object.entries(caseSubjects).map(([subject, label]) => (
+        <section className={styles.card} id={subject} key={subject}>
+          <h2>{label}</h2>
+          <ul className={styles.caseList}>
+            {studyCases.filter(item => item.subject === subject).map(item => (
+              <li key={item.id}>
+                <Link href={`/cours-revisions/cas-cliniques/${item.id}`}>
+                  <strong>{item.title}</strong>
+                  <span>{item.questions.length} questions →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   </main>;
 }
