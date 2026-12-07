@@ -120,9 +120,9 @@
   background: #fff;
 }
 .plateImage:has(.regionalPlate) { justify-items: stretch; }
-.annotatedPlate.regionalPlate img {
+.regionalImage {
   position: absolute;
-  max-width: none;
-  max-height: none;
+  inset: 0;
+  background-repeat: no-repeat;
 }
 .canvas .regionalPlate { max-width: none; }

@@ -13,14 +13,16 @@ export default function AnatomyPlates({ chapter }: { chapter: string }) {
     {plates.map(plate => {
       const [left, top, width, height] = plate.crop ?? [0, 0, 776, 1500];
       const cropStyle = plate.crop ? { aspectRatio: `${width} / ${height}` } : undefined;
-      const imageStyle = plate.crop ? {
-        width: `${776 / width * 100}%`,
-        left: `${-left / width * 100}%`,
-        top: `${-top / height * 100}%`,
+      const regionBackground = plate.crop ? {
+        backgroundImage: `url("${plate.src}")`,
+        backgroundSize: `${776 / width * 100}% ${1500 / height * 100}%`,
+        backgroundPosition: `${left / (776 - width) * 100}% ${top / (1500 - height) * 100}%`,
       } : undefined;
       const drawing = (
         <div className={plate.crop ? `${styles.annotatedPlate} ${styles.regionalPlate}` : styles.annotatedPlate} style={cropStyle}>
-          <img src={plate.src} alt={plate.description} style={imageStyle} loading="lazy" decoding="async" />
+          {regionBackground
+            ? <div className={styles.regionalImage} role="img" aria-label={plate.description} style={regionBackground} />
+            : <img src={plate.src} alt={plate.description} loading="lazy" decoding="async" />}
           {plate.terms.map(([english, , x, y], index) => (
             <span className={styles.plateMarker} key={english} aria-hidden="true"
               style={{left:`${x}%`,top:`${y}%`}}>{index + 1}</span>

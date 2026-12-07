@@ -98,6 +98,13 @@ const plates: Record<string, Plate> = {
     terms: [["Bone", "Os", 43, 26], ["Articular cartilage", "Cartilage articulaire", 45, 52], ["Synovial membrane", "Membrane synoviale", 67, 44], ["Articular capsule", "Capsule articulaire", 72, 57], ["Joint cavity", "Cavité contenant le liquide synovial", 60, 58]],
   },
 
+  craneProfil: {
+    id: "crane-profil", title: "Les os du crâne et de la face : vue de profil",
+    filename: "705_Lateral_View_of_Skull-01.jpg",
+    description: "Vue latérale droite. Le frontal, le pariétal, le temporal et l’occipital font partie du neurocrâne. Le zygomatique, l’os nasal, le maxillaire et la mandibule font partie du squelette de la face.",
+    terms: [["Frontal bone", "Frontal", 63, 16], ["Parietal bone", "Pariétal", 35, 16], ["Temporal bone", "Temporal", 45, 45], ["Occipital bone", "Occipital", 24, 64], ["Zygomatic bone", "Zygomatique", 67, 56], ["Nasal bone", "Os nasal", 77, 47], ["Maxilla", "Maxillaire", 76, 65], ["Mandible", "Mandibule", 64, 86]],
+  },
+
 };
 
 type BonePoint = readonly [label: string, x: number, y: number];
@@ -143,7 +150,7 @@ const chapters: Record<string, string[]> = {
 export function anatomyPlatesFor(chapter: string) {
   const chapterPlates = (chapters[chapter] ?? []).flatMap(id => (
     chapter === "musculosquelettique-rhumatologie" && id === "squelette"
-      ? [plates[id], ...skeletonRegions]
+      ? [plates[id], skeletonRegions[0], plates.craneProfil, ...skeletonRegions.slice(1)]
       : [plates[id]]
   ));
   return chapterPlates.map(plate => {

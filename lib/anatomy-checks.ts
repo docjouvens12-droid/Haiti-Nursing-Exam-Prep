@@ -96,6 +96,11 @@ const checks: Record<string, readonly [Check, Check]> = {
     ["Quels os forment le squelette des orteils ?", ["Phalanges", "Os du tarse", "Métatarsiens"], 0, "Les phalanges, au repère 7, sont les os des orteils.", "Falànj yo se zo zòtèy yo, nan repè 7 la."],
   ],
 
+  "crane-profil": [
+    ["Quel os du neurocrâne forme le front ?", ["Temporal", "Frontal", "Occipital"], 1, "Le frontal, au repère 1, forme le front et une partie du toit des orbites.", "Zo frontal la fòme fwon an ak yon pati anlè kavite je yo. Se repè 1 an."],
+    ["Quel os porte les dents de la mâchoire supérieure ?", ["Mandibule", "Zygomatique", "Maxillaire"], 2, "Le maxillaire est au repère 7. La mandibule, au repère 8, forme la mâchoire inférieure.", "Maksilè a pote dan anlè yo. Se repè 7 la. Mandib la fòme machwè anba a."],
+  ],
+
 };
 
 export function anatomyChecksFor(plateId: string): CaseQuestionData[] {
