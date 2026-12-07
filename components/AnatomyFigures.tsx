@@ -1,3 +1,5 @@
+import AnatomyPlates from "./AnatomyPlates";
+import AnatomyZoom from "./AnatomyZoom";
 import type { ReactNode } from "react";
 import styles from "./AnatomyFigures.module.css";
 
@@ -102,11 +104,12 @@ export default function AnatomyFigures({ id }: { id: string }) {
   return <section className={styles.gallery} aria-label="Illustrations d’anatomie et de physiologie">
     <h2>Comprendre en images</h2>
     <p>Schémas pédagogiques simplifiés, avec légendes numérotées.</p>
+    <AnatomyPlates chapter={id} />
     {panels.map(panel => <figure className={styles.figure} key={panel.title}>
       <figcaption>{panel.title}</figcaption>
       {["steps", "circulation", "cycle", "blood"].includes(panel.drawing)
         ? <ol className={`${styles.flow} ${panel.drawing === "blood" ? styles.branches : ""}`}>{panel.labels.map((label, i) => <li key={label}><span>{i + 1}</span>{label}</li>)}</ol>
-        : <><Frame title={`${panel.title}. ${panel.labels.map((l, i) => `${i + 1} : ${l}`).join(" ")}`}><Shape kind={panel.drawing}/></Frame><ol className={styles.legend}>{panel.labels.map(label => <li key={label}>{label}</li>)}</ol></>}
+        : <><Frame title={`${panel.title}. ${panel.labels.map((l, i) => `${i + 1} : ${l}`).join(" ")}`}><Shape kind={panel.drawing}/></Frame><AnatomyZoom title={panel.title}><Frame title={panel.title}><Shape kind={panel.drawing}/></Frame></AnatomyZoom><ol className={styles.legend}>{panel.labels.map(label => <li key={label}>{label}</li>)}</ol></>}
       <p className={styles.note}>{panel.note}</p>
       <a href={panel.source} target="_blank" rel="noopener noreferrer">Référence pédagogique (nouvel onglet) ↗</a>
     </figure>)}

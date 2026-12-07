@@ -14,3 +14,66 @@
 .flow li span { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: #152744; color: white; font-weight: 700; }
 .branches li:not(:last-child)::after { content: none; }
 .branches li:not(:first-child) { margin-left: 24px; border-left: 4px solid #7298c5; }
+.plateImage {
+  display: grid;
+  justify-items: center;
+  padding: 8px;
+  border: 1px solid #dbe5f2;
+  border-radius: 12px;
+  background: #fff;
+}
+.plateImage img, .canvas img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+.plateImage img { max-height: 540px; object-fit: contain; }
+.zoomButton {
+  min-height: 44px;
+  margin: 8px 0 0;
+  padding: 0 14px;
+  color: #173b78;
+  background: #edf4ff;
+  border: 1px solid #b9cdec;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.viewer {
+  box-sizing: border-box;
+  width: min(96vw, 950px);
+  max-width: none;
+  max-height: 90dvh;
+  padding: 12px;
+  border: 1px solid #b9cdec;
+  border-radius: 14px;
+  color: #152744;
+  background: #fff;
+  overflow: hidden;
+}
+.viewer::backdrop { background: rgb(8 24 54 / 74%); }
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.toolbar h2 { margin: 0; font-size: 1rem; }
+.viewerActions { display: flex; gap: 8px; }
+.viewerActions .zoomButton { margin: 0; }
+.canvas { max-height: 70dvh; overflow: auto; overscroll-behavior: contain; }
+.canvas img { width: 100%; }
+.canvas svg { max-width: none; }
+.magnified { width: 175%; }
+.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px; }
+.terms > div { padding: 9px 12px; border-radius: 8px; background: #edf4ff; }
+.terms dt { font-size: .82rem; color: #425776; }
+.terms dd { margin: 2px 0 0; color: #152744; font-weight: 700; }
+.credit { margin-bottom: 0; font-size: .85rem; }
+.credit a { padding: 0; text-decoration: underline; }
+.points { gap: 8px; }
+.points li:not(:last-child)::after { content: none; }

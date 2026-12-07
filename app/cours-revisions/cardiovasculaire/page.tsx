@@ -1,3 +1,4 @@
+import AnatomyPlates from "@/components/AnatomyPlates";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -227,6 +228,8 @@ export default async function CardiovasculairePage() {
         <p style={{ color: "#334155", lineHeight: 1.72 }}>L’activité électrique naît normalement au nœud sinusal, traverse les oreillettes, le nœud auriculo-ventriculaire puis le système His-Purkinje afin de coordonner la contraction des ventricules. Le cycle cardiaque alterne diastole, période de remplissage, et systole, période d’éjection.</p>
         <p style={{ color: "#334155", lineHeight: 1.72, marginBottom: 0 }}>Le débit cardiaque correspond au produit de la fréquence cardiaque par le volume d’éjection systolique. Une perfusion adéquate dépend donc d’une pompe efficace, d’un rythme approprié, d’un volume circulant suffisant et d’un réseau vasculaire fonctionnel.</p>
       </section>
+
+      <AnatomyPlates chapter="cardiovasculaire" />
 
       <div style={{ display: "grid", gap: 18 }}>
         {pathologies.map((pathologie, index) => (

@@ -1,3 +1,4 @@
+import AnatomyPlates from "@/components/AnatomyPlates";
 import CourseReferenceTables from "@/components/CourseReferenceTables";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -61,6 +62,7 @@ export default async function SystemeCoursPage({ params }: { params: Promise<{ s
       </section>
 
       <CourseReferenceTables chapitre={slug} />
+      <AnatomyPlates chapter={slug} />
       {!moduleSpecial && <SystemAnatomyDiagrams systeme={slug} />}
       <div style={{ display: "grid", gap: 18 }}>
         {pathologies.map((pathologie, index) => (
