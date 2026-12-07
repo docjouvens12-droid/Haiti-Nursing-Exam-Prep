@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import "./cours-revisions.css";
@@ -54,6 +55,7 @@ export default async function Page() {
       <section className="courses-hero">
         <div className="courses-eyebrow">Bibliothèque d’apprentissage</div>
         <h1>Cours & Révisions</h1>
+        <Link href="/cours-revisions/cas-cliniques">Pratiquer avec des cas cliniques</Link>
         <p>Étudiez les notions essentielles des sciences infirmières grâce à des modules structurés, avec une progression enregistrée automatiquement pendant votre lecture.</p>
         <div className="courses-summary">
           <div><strong>{totalModules}</strong><span>modules disponibles</span></div>

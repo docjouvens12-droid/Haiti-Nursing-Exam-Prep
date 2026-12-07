@@ -8,6 +8,7 @@ export default function CourseReferenceTables({ chapitre }: { chapitre: string }
   return (
     <section className={styles.section} aria-labelledby="valeurs-reference">
       <h2 id="valeurs-reference">Valeurs de référence</h2>
+      <a href={`/cours-revisions/fiches?chapitre=${encodeURIComponent(chapitre)}`} download>Télécharger la fiche pour réviser hors connexion</a>
       {tableaux.map(({ titre, contexte, colonnes, lignes, sources }, index) => (
         <div className={styles.group} key={titre}>
           <p id={`valeurs-reference-contexte-${index}`}>{contexte}</p>

@@ -1,6 +1,10 @@
+import Link from "next/link";
+import { courseForTopic } from "@/lib/study-review";
 import { answerLetters, parseExplanation, type AnswerLetter } from "@/lib/answer-explanation";
 
 type Question = {
+  categorie?: string | null;
+  sous_categorie?: string | null;
   bonne_reponse: string;
   explication: string | null;
   option_a?: string; option_b?: string; option_c?: string; option_d?: string;
@@ -20,6 +24,10 @@ export default function AnswerExplanation({ question, selected }: { question: Qu
       <p>{detail.options[question.bonne_reponse as AnswerLetter] || detail.general || "Le corrigé explicatif n’est pas encore renseigné."}</p>
     </div>
     {detail.general && detail.options[question.bonne_reponse as AnswerLetter] && <div><strong>Corrigé général</strong><p>{detail.general}</p></div>}
+    {answerLetters.some((letter) => letter !== selected && letter !== question.bonne_reponse && detail.options[letter]) && (
+      <details><summary>Voir les autres propositions</summary><ul>{answerLetters.filter(letter => letter !== selected && letter !== question.bonne_reponse && detail.options[letter]).map(letter => <li key={letter}><strong>{option(letter)}</strong> — {detail.options[letter]}</li>)}</ul></details>
+    )}
+    <Link href={courseForTopic(question.categorie, question.sous_categorie)}>Voir le cours</Link>
     {detail.takeaway && <div><strong>À retenir</strong><p>{detail.takeaway}</p></div>}
   </div>;
 }

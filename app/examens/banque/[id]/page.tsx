@@ -1,3 +1,5 @@
+import { examBankLabel } from "@/lib/study-review";
+import { normalizedQuestion, questionStructureIssues } from "@/lib/question-quality";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -39,7 +41,7 @@ export default async function ExamenBanquePage({ params }: { params: Promise<{ i
   const ids = liens.map((l) => l.question_id);
   const { data: questionsBrutes, error: questionsError } = await supabase
     .from("questions")
-    .select("id,categorie,question,option_a,option_b,option_c,option_d,bonne_reponse,explication")
+    .select("id,categorie,sous_categorie,question,option_a,option_b,option_c,option_d,bonne_reponse,explication")
     .in("id", ids);
 
   if (questionsError || !questionsBrutes || questionsBrutes.length !== liens.length) {
@@ -59,6 +61,11 @@ export default async function ExamenBanquePage({ params }: { params: Promise<{ i
   const questions = liens.map((l) => parId.get(l.question_id)).filter(Boolean) as typeof questionsBrutes;
 
   if (questions.length !== liens.length) notFound();
+  const label = examBankLabel(banque.authenticite);
+  const uniqueStems = new Set(questions.map((question) => normalizedQuestion(question.question)));
+  const qualityNote = uniqueStems.size !== questions.length || questions.some((question) => questionStructureIssues(question).length)
+    ? "Certaines questions de cette banque sont signalées pour révision."
+    : "";
 
   return (
     <ExamenInteractif
@@ -66,8 +73,8 @@ export default async function ExamenBanquePage({ params }: { params: Promise<{ i
       tailleDemandee={questions.length}
       dureeMinutes={140}
       modeSession={`examen_reconstitue_${banque.annee}`}
-      titreSession={`Examen reconstitué ${banque.annee}`}
-      sousTitreSession="Préparation Examen d’État Haïtien · Banque non officielle"
+      titreSession={`${label}${banque.annee ? " " + banque.annee : ""}`}
+      sousTitreSession={["Préparation à l’Examen d’État haïtien", qualityNote].filter(Boolean).join(" · ")}
     />
   );
 }

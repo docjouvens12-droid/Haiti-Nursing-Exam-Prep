@@ -1,3 +1,4 @@
+import { practiceForTopic, REVIEW_DELAY_MS } from "@/lib/study-review";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -45,6 +46,7 @@ export default async function QuestionsIncorrectes() {
     });
 
   const aRevoir = erreursPassees.filter((x) => !x.maitrisee);
+  const dues = aRevoir.filter(item => Date.parse(item.derniere.answered_at) <= Date.now() - REVIEW_DELAY_MS);
   const maitrisees = erreursPassees.filter((x) => x.maitrisee);
   const categories = new Set(aRevoir.map((item) => {
     const q = Array.isArray(item.derniere.questions) ? item.derniere.questions[0] : item.derniere.questions;
@@ -95,6 +97,11 @@ export default async function QuestionsIncorrectes() {
             </div>
           </div>
 
+          <section className={styles.card}>
+            <h2>Reprise après 3 jours</h2>
+            <p>{dues.length ? `${dues.length} erreur(s) à reprendre depuis votre dernière tentative.` : "Les erreurs encore actives apparaissent ici trois jours après votre dernière tentative."}</p>
+            {dues.length > 0 && <Link className={styles.primary} href="/pratique?statut=incorrectes&reprise=oui&nombre=10">Reprendre mes erreurs</Link>}
+          </section>
           <div className={styles.toolbar}>
             <h2>À revoir maintenant</h2>
             <Link href="/pratique?statut=incorrectes&nombre=25">Lancer une session erreurs →</Link>
@@ -127,7 +134,7 @@ export default async function QuestionsIncorrectes() {
                     {q && <div className={styles.explanation}><AnswerExplanation question={q} selected={r.reponse_choisie} /></div>}
                     <div className={styles.actions}>
                       <Link className={styles.primary} href={pratiqueHref}>Retenter cette thématique</Link>
-                      <Link className={styles.secondary} href="/nightingale">Demander à Nightingale AI</Link>
+                      {q?.categorie && q?.sous_categorie && <Link className={styles.secondary} href={practiceForTopic(q.categorie, q.sous_categorie, "nouvelles")}>Essayer des questions inédites</Link>}
                     </div>
                   </article>
                 );

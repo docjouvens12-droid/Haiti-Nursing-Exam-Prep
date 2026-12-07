@@ -196,6 +196,11 @@ export default function ExamenInteractif({ questions: initialQuestions, tailleDe
       if (brouillonKey) {
         try { localStorage.removeItem(brouillonKey); } catch { /* Already saved remotely. */ }
       }
+      try {
+        const remaining = Math.max(0, Math.ceil((dateLimite - Date.now()) / 1000));
+        const elapsed = Math.max(0, dureeMinutes * 60 - remaining);
+        localStorage.setItem(`hn-exam-time:${user.id}:${sessionId}`, String(elapsed));
+      } catch { /* Results remain available without device storage. */ }
       router.push("/resultats/" + sessionId);
     } catch {
       setMessageErreur("Impossible d'enregistrer l'examen. Vos réponses restent dans le brouillon de cet appareil. Réessayez lorsque la connexion revient.");
