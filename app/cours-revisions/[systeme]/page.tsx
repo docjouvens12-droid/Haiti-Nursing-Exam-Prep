@@ -1,3 +1,4 @@
+import CastPainStudyCase from "@/components/CastPainStudyCase";
 import AnatomyPlates from "@/components/AnatomyPlates";
 import CourseReferenceTables from "@/components/CourseReferenceTables";
 import Link from "next/link";
@@ -23,11 +24,18 @@ const rubriques = [
   ["points", "Points clés à retenir"],
 ] as const;
 
+const musculoskeletalContents = [
+  ["squelette", "Os"], ["muscles", "Muscles"], ["articulation-synoviale", "Articulations"],
+  ["soins-infirmiers", "Soins infirmiers"], ["platres-attelles", "Plâtres et attelles"],
+  ["cas-douleur-sous-platre", "Cas clinique"],
+] as const;
+
 export default async function SystemeCoursPage({ params }: { params: Promise<{ systeme: string }> }) {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   if (!data?.claims?.sub) redirect("/connexion");
   const { systeme: slug } = await params;
+  const isMusculoskeletal = slug === "musculosquelettique-rhumatologie";
   const moduleSpecial = slug === "perioperatoire"
     ? perioperatoire
     : slug === "equilibre-hydroelectrolytique"
@@ -36,7 +44,7 @@ export default async function SystemeCoursPage({ params }: { params: Promise<{ s
         ? sepsisInfectionsSystemiques
         : slug === "oncologie"
           ? oncologie
-          : slug === "musculosquelettique-rhumatologie"
+          : isMusculoskeletal
             ? musculosquelettiqueRhumatologie
             : slug === "transfusion-securite"
               ? transfusionSecurite
@@ -53,6 +61,20 @@ export default async function SystemeCoursPage({ params }: { params: Promise<{ s
         <h1 style={{ margin: "7px 0 8px", fontSize: 34 }}>{systeme.titre}</h1>
         <p style={{ margin: 0, lineHeight: 1.6, opacity: 0.92 }}>Rappel essentiel, situations prioritaires et prise en charge infirmière structurée.</p>
       </header>
+      {isMusculoskeletal && (
+        <nav aria-label="Sommaire du chapitre" style={{ marginBottom: 22 }}>
+          <h2 style={{ margin: "0 0 8px", color: "#0b1f59", fontSize: 20 }}>Sommaire du chapitre</h2>
+          <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {musculoskeletalContents.map(([id, label]) => (
+              <li key={id}>
+                <a href={`#${id}`} style={{ display: "inline-flex", alignItems: "center", minHeight: 44, padding: "6px 12px", color: "#1748b7", background: "#eef6ff", border: "1px solid #cfe3fb", borderRadius: 9, fontWeight: 700 }}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <section style={{ background: "#eef6ff", border: "1px solid #cfe3fb", borderRadius: 18, padding: 20, marginBottom: 22 }}>
         <h2 style={{ color: "#0b1f59", margin: "0 0 8px", fontSize: 20 }}>Objectifs du module</h2><p style={{ margin: 0, color: "#475569", lineHeight: 1.7 }}>{systeme.objectifs}</p>
       </section>
@@ -65,15 +87,20 @@ export default async function SystemeCoursPage({ params }: { params: Promise<{ s
       <AnatomyPlates chapter={slug} />
       {!moduleSpecial && <SystemAnatomyDiagrams systeme={slug} />}
       <div style={{ display: "grid", gap: 18 }}>
-        {pathologies.map((pathologie, index) => (
-          <article key={pathologie.nom} style={{ background: "white", border: "1px solid #dfe6f0", borderRadius: 19, overflow: "hidden", boxShadow: "0 6px 20px rgba(11,31,89,.05)" }}>
-            <div style={{ background: "#0b1f59", color: "white", padding: "17px 20px" }}><div style={{ fontSize: 11, fontWeight: 800, opacity: 0.7, letterSpacing: 0.8 }}>THÈME {index + 1}</div><h2 style={{ margin: "4px 0 0", fontSize: 22 }}>{pathologie.nom}</h2></div>
-            <div style={{ padding: "8px 20px 18px" }}>
-              {rubriques.map(([cle, label]) => <section key={cle} style={{ padding: "13px 0", borderBottom: cle === "points" ? "none" : "1px solid #edf1f6" }}><h3 style={{ color: cle === "points" ? "#137a4d" : "#1748b7", fontSize: 15, margin: "0 0 6px" }}>{label}</h3><p style={{ color: "#334155", lineHeight: 1.68, margin: 0 }}>{pathologie[cle]}</p></section>)}
-              <aside style={{ background: "#eef6ff", border: "1px solid #cfe3fb", borderRadius: 14, padding: 14, marginTop: 8 }}><strong style={{ color: "#0b1f59" }}>Priorité infirmière</strong><p style={{ margin: "6px 0 0", color: "#475569", lineHeight: 1.65, fontSize: 14 }}>{pathologie.priorite}</p></aside>
-            </div>
-          </article>
-        ))}
+        {pathologies.map((pathologie, index) => {
+          const isCastTopic = isMusculoskeletal && pathologie.nom.startsWith("Plâtres, attelles et traction");
+          const anchorId = isCastTopic ? "platres-attelles" : isMusculoskeletal && index === 0 ? "soins-infirmiers" : undefined;
+          return (
+            <article key={pathologie.nom} id={anchorId} style={{ scrollMarginTop: 96, background: "white", border: "1px solid #dfe6f0", borderRadius: 19, overflow: "hidden", boxShadow: "0 6px 20px rgba(11,31,89,.05)" }}>
+              <div style={{ background: "#0b1f59", color: "white", padding: "17px 20px" }}><div style={{ fontSize: 11, fontWeight: 800, opacity: 0.7, letterSpacing: 0.8 }}>THÈME {index + 1}</div><h2 style={{ margin: "4px 0 0", fontSize: 22 }}>{pathologie.nom}</h2></div>
+              <div style={{ padding: "8px 20px 18px" }}>
+                {rubriques.map(([cle, label]) => <section key={cle} style={{ padding: "13px 0", borderBottom: cle === "points" ? "none" : "1px solid #edf1f6" }}><h3 style={{ color: cle === "points" ? "#137a4d" : "#1748b7", fontSize: 15, margin: "0 0 6px" }}>{label}</h3><p style={{ color: "#334155", lineHeight: 1.68, margin: 0 }}>{pathologie[cle]}</p></section>)}
+                <aside style={{ background: "#eef6ff", border: "1px solid #cfe3fb", borderRadius: 14, padding: 14, marginTop: 8 }}><strong style={{ color: "#0b1f59" }}>Priorité infirmière</strong><p style={{ margin: "6px 0 0", color: "#475569", lineHeight: 1.65, fontSize: 14 }}>{pathologie.priorite}</p></aside>
+                {isCastTopic && <CastPainStudyCase />}
+              </div>
+            </article>
+          );
+        })}
       </div>
       <section style={{ background: "#f8fafc", border: "1px solid #dfe6f0", borderRadius: 18, padding: 20, marginTop: 22 }}>
         <h2 style={{ color: "#0b1f59", margin: "0 0 12px", fontSize: 21 }}>Références principales</h2>

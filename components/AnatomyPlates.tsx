@@ -37,7 +37,7 @@ export default function AnatomyPlates({ chapter }: { chapter: string }) {
         </ol>
       );
 
-      return <figure className={styles.figure} key={plate.id}>
+      return <figure className={styles.figure} key={plate.id} id={chapter === "musculosquelettique-rhumatologie" ? plate.id : undefined} style={chapter === "musculosquelettique-rhumatologie" ? { scrollMarginTop: 96 } : undefined}>
         <figcaption>{plate.title}</figcaption>
         <div className={styles.plateImage}>{drawing}</div>
         <AnatomyZoom title={plate.title}>{drawing}{legend}</AnatomyZoom>
