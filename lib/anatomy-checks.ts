@@ -62,6 +62,19 @@ const checks: Record<string, readonly [Check, Check]> = {
     ["Quelle couche est la plus superficielle ?", ["Épiderme", "Derme", "Hypoderme"], 0, "L’épiderme est la couche externe de la peau.", "Epidèm nan se kouch ki pi deyò nan po a."],
     ["Quelle couche de la peau contient des vaisseaux sanguins et des follicules pileux ?", ["L’épiderme seul", "Le derme", "La couche cornée"], 1, "Le derme contient notamment des vaisseaux et des follicules pileux.", "Dèm nan gen veso sangen ak folikil kote pwal soti."],
   ],
+  squelette: [
+    ["Quel os se situe dans la cuisse ?", ["Fémur", "Humérus", "Sternum"], 0, "Le fémur relie la hanche au genou.", "Femì a se zo kwis la, ant anch lan ak jenou an."],
+    ["Quel os repéré appartient au bras ?", ["Tibia", "Humérus", "Crâne"], 1, "L’humérus se trouve entre l’épaule et le coude.", "Imeris la se zo ki ant zepòl la ak koud la."],
+  ],
+  muscles: [
+    ["Quel muscle forme le relief de l’épaule ?", ["Grand pectoral", "Quadriceps", "Deltoïde"], 2, "Le deltoïde recouvre la partie latérale de l’épaule.", "Deltoyid la fòme bò deyò zepòl la."],
+    ["Quel groupe musculaire étend le genou ?", ["Quadriceps", "Biceps brachial", "Droit de l’abdomen"], 0, "Le quadriceps, à l’avant de la cuisse, participe à l’extension du genou.", "Kwatrisèps la devan kwis la epi li ede drese jenou an."],
+  ],
+  "articulation-synoviale": [
+    ["Quel tissu recouvre les surfaces osseuses dans cette articulation ?", ["Membrane synoviale", "Cartilage articulaire", "Tissu adipeux"], 1, "Le cartilage articulaire recouvre les extrémités osseuses représentées en bleu.", "Katilaj artikilè a kouvri bout zo nou wè an ble sou planch la."],
+    ["Où se trouve le liquide synovial ?", ["Dans la moelle osseuse", "Dans la diaphyse", "Dans la cavité articulaire"], 2, "Le liquide de la cavité articulaire facilite le glissement des surfaces.", "Likid sinovyal la nan kavite jwenti a epi li ede sifas yo glise."],
+  ],
+
 };
 
 export function anatomyChecksFor(plateId: string): CaseQuestionData[] {

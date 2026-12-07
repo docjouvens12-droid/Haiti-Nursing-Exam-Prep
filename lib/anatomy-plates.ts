@@ -3,7 +3,7 @@ type Plate = {
   title: string;
   filename: string;
   author?: string;
-  licence?: "3.0" | "4.0" | "CC0" | "BY-SA 4.0";
+  licence?: "3.0" | "4.0" | "CC0" | "BY-SA 4.0" | "PD";
   description: string;
   terms: readonly (readonly [string, string, number, number])[];
 };
@@ -80,6 +80,23 @@ const plates: Record<string, Plate> = {
     terms: [["Epidermis", "Épiderme", 82, 26], ["Dermis", "Derme", 84, 47], ["Hypodermis", "Hypoderme", 82, 72], ["Hair follicle", "Follicule pileux", 29, 52], ["Eccrine sweat gland", "Glande sudoripare eccrine", 63, 71]],
   },
 
+  squelette: {
+    id: "squelette", title: "Les principaux os du squelette", filename: "Human_skeleton_front_fr.svg",
+    author: "Mariana Ruiz Villarreal (LadyofHats), traduction de Berrucomons", licence: "PD",
+    description: "Vue de face du squelette, avec les os du tronc et des membres.",
+    terms: [["Crâne", "Crâne", 46, 6], ["Sternum", "Sternum", 46, 23], ["Humérus", "Humérus", 73, 31], ["Os iliaque", "Os iliaque", 56, 42], ["Fémur", "Fémur", 55, 63], ["Tibia", "Tibia", 52, 80]],
+  },
+  muscles: {
+    id: "muscles", title: "Les principaux muscles en vue de face", filename: "1105_Anterior_View_of_Muscles_High-Res.png", licence: "4.0",
+    description: "Repères des muscles superficiels de l’épaule, du thorax, du bras, de l’abdomen et de la cuisse.",
+    terms: [["Deltoid", "Deltoïde", 30, 24], ["Pectoralis major", "Grand pectoral", 42, 25], ["Biceps brachii", "Biceps brachial", 29, 32], ["Rectus abdominis", "Droit de l’abdomen", 46, 40], ["Quadriceps", "Quadriceps", 41, 58]],
+  },
+  synoviale: {
+    id: "articulation-synoviale", title: "Coupe d’une articulation synoviale", filename: "907_Synovial_Joints.jpg",
+    description: "Le cartilage recouvre les surfaces articulaires et la capsule entoure la cavité qui contient le liquide synovial.",
+    terms: [["Bone", "Os", 43, 26], ["Articular cartilage", "Cartilage articulaire", 45, 52], ["Synovial membrane", "Membrane synoviale", 67, 44], ["Articular capsule", "Capsule articulaire", 72, 57], ["Joint cavity", "Cavité contenant le liquide synovial", 60, 58]],
+  },
+
 };
 
 const chapters: Record<string, string[]> = {
@@ -87,7 +104,7 @@ const chapters: Record<string, string[]> = {
   "gastro-intestinal": ["digestion"], renal: ["urinaire"], endocrinologie: ["endocrine"], hematologie: ["sang"],
   "maternite/grossesse": ["reproduction", "placenta"], "maternite/travail-accouchement": ["reproduction"],
   "pediatrie/maladies-pediatriques": ["respiration"],
-  "musculosquelettique-rhumatologie": ["osLong", "articulations"], "fondements/soins-base": ["peau"],
+  "musculosquelettique-rhumatologie": ["squelette", "osLong", "muscles", "synoviale", "articulations"], "fondements/soins-base": ["peau"],
   "fiche-121": ["coupe", "coeur"], "fiche-140": ["respiration", "alveoles"], "fiche-157": ["nerfs"],
   "fiche-331": ["placenta"],
   "fiche-174": ["digestion"], "fiche-195": ["endocrine"], "fiche-210": ["urinaire"], "fiche-398": ["reproduction"],
@@ -99,10 +116,10 @@ export function anatomyPlatesFor(chapter: string) {
     const licence = plate.licence ?? "3.0";
     return {
       ...plate,
-      src: `/anatomie/${plate.id}.${plate.filename.endsWith(".svg") ? "svg" : "webp"}`,
+      src: `/anatomie/${plate.id}.${plate.id === "reproduction" ? "svg" : "webp"}`,
       source: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(plate.filename)}`,
-      licenceLabel: licence === "CC0" ? "CC0 1.0" : licence === "BY-SA 4.0" ? "CC BY-SA 4.0" : `CC BY ${licence}`,
-      licenceUrl: licence === "CC0" ? "https://creativecommons.org/publicdomain/zero/1.0/" : licence === "BY-SA 4.0" ? "https://creativecommons.org/licenses/by-sa/4.0/" : `https://creativecommons.org/licenses/by/${licence}/`,
+      licenceLabel: licence === "PD" ? "Domaine public" : licence === "CC0" ? "CC0 1.0" : licence === "BY-SA 4.0" ? "CC BY-SA 4.0" : `CC BY ${licence}`,
+      licenceUrl: licence === "PD" ? "https://creativecommons.org/publicdomain/mark/1.0/" : licence === "CC0" ? "https://creativecommons.org/publicdomain/zero/1.0/" : licence === "BY-SA 4.0" ? "https://creativecommons.org/licenses/by-sa/4.0/" : `https://creativecommons.org/licenses/by/${licence}/`,
       author: plate.author ?? "OpenStax College",
     };
   });
