@@ -8,26 +8,35 @@ export default function AnatomyPlates({ chapter }: { chapter: string }) {
 
   return <section className={styles.gallery} aria-label="Planches anatomiques">
     <h2>Planches anatomiques</h2>
-    {plates.map(plate => (
-      <figure className={styles.figure} key={plate.id}>
-        <figcaption>{plate.title}</figcaption>
-        <div className={styles.plateImage}>
+    {plates.map(plate => {
+      const drawing = (
+        <div className={styles.annotatedPlate}>
           <img src={plate.src} alt={plate.description} loading="lazy" decoding="async" />
-        </div>
-        <AnatomyZoom title={plate.title}>
-          <img src={plate.src} alt={plate.description} />
-        </AnatomyZoom>
-        <p className={styles.note}>{plate.description}</p>
-        <dl className={styles.terms} aria-label="Légende en français">
-          {plate.terms.map(([english, french]) => (
-            <div key={english}><dt lang="en">{english}</dt><dd>{french}</dd></div>
+          {plate.terms.map(([english, , x, y], index) => (
+            <span className={styles.plateMarker} key={english} aria-hidden="true"
+              style={{left:`${x}%`,top:`${y}%`}}>{index + 1}</span>
           ))}
-        </dl>
+        </div>
+      );
+      const legend = (
+        <ol className={styles.plateLegend} aria-label="Repères en français">
+          {plate.terms.map(([, french], index) => (
+            <li key={french}><span className={styles.legendMarker} aria-hidden="true">{index + 1}</span>{french}</li>
+          ))}
+        </ol>
+      );
+
+      return <figure className={styles.figure} key={plate.id}>
+        <figcaption>{plate.title}</figcaption>
+        <div className={styles.plateImage}>{drawing}</div>
+        <AnatomyZoom title={plate.title}>{drawing}{legend}</AnatomyZoom>
+        <p className={styles.note}>{plate.description}</p>
+        {legend}
         <p className={styles.credit}>
-          <a href={plate.source} target="_blank" rel="noreferrer">{plate.author} · {plate.filename.endsWith(".svg") ? "Illustration originale" : "Planche redimensionnée"}</a>
+          <a href={plate.source} target="_blank" rel="noreferrer">{plate.author} · Illustration annotée</a>
           {" · "}<a href={plate.licenceUrl} target="_blank" rel="noreferrer">{plate.licenceLabel}</a>
         </p>
-      </figure>
-    ))}
+      </figure>;
+    })}
   </section>;
 }

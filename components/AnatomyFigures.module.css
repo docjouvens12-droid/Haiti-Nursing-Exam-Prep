@@ -69,11 +69,46 @@
 .canvas img { width: 100%; }
 .canvas svg { max-width: none; }
 .magnified { width: 175%; }
-.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px; }
-.terms > div { padding: 9px 12px; border-radius: 8px; background: #edf4ff; }
-.terms dt { font-size: .82rem; color: #425776; }
-.terms dd { margin: 2px 0 0; color: #152744; font-weight: 700; }
 .credit { margin-bottom: 0; font-size: .85rem; }
 .credit a { padding: 0; text-decoration: underline; }
 .points { gap: 8px; }
 .points li:not(:last-child)::after { content: none; }
+.annotatedPlate { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
+.plateMarker, .legendMarker {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #102a55;
+  color: #fff;
+  font-weight: 800;
+  font-size: .75rem;
+  line-height: 1;
+}
+.plateMarker {
+  position: absolute;
+  width: clamp(14px, 4vw, 22px);
+  height: clamp(14px, 4vw, 22px);
+  border: 1px solid #fff;
+  box-shadow: 0 1px 3px #102a5573;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.plateLegend {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+  margin: 10px 0;
+  padding: 0;
+}
+.plateLegend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 8px;
+  background: #edf4ff;
+  border-radius: 8px;
+  font-weight: 650;
+}
+.legendMarker { flex: 0 0 22px; height: 22px; }
+.canvas .annotatedPlate { width: 100%; }
