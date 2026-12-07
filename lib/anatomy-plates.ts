@@ -89,8 +89,18 @@ const plates: Record<string, Plate> = {
   },
   muscles: {
     id: "muscles", title: "Les principaux muscles en vue de face", filename: "1105_Anterior_View_of_Muscles_High-Res.png", licence: "4.0",
-    description: "Repères des muscles superficiels de l’épaule, du thorax, du bras, de l’abdomen et de la cuisse.",
-    terms: [["Deltoid", "Deltoïde", 30, 24], ["Pectoralis major", "Grand pectoral", 42, 25], ["Biceps brachii", "Biceps brachial", 29, 32], ["Rectus abdominis", "Droit de l’abdomen", 46, 40], ["Quadriceps", "Quadriceps", 41, 58]],
+    description: "Repères du cou, de l’épaule, du thorax, du bras, de l’abdomen, de la cuisse et de la jambe.",
+    terms: [
+      ["Deltoid", "Deltoïde", 30, 24],
+      ["Pectoralis major", "Grand pectoral", 42, 25],
+      ["Biceps brachii", "Biceps brachial", 29, 32],
+      ["Rectus abdominis", "Droit de l’abdomen", 46, 40],
+      ["Quadriceps", "Quadriceps fémoral", 41, 58],
+      ["Sternocleidomastoid", "Sterno-cléido-mastoïdien", 47, 17],
+      ["External oblique", "Oblique externe de l’abdomen", 38, 40],
+      ["Sartorius", "Sartorius (couturier)", 42, 52],
+      ["Tibialis anterior", "Tibial antérieur", 41, 77],
+    ],
   },
   synoviale: {
     id: "articulation-synoviale", title: "Coupe d’une articulation synoviale", filename: "907_Synovial_Joints.jpg",
