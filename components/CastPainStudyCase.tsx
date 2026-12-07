@@ -1,4 +1,4 @@
-import CaseQuestion from "./CaseQuestion";
+import ProgressiveClinicalCase from "./ProgressiveClinicalCase";
 import type { CaseQuestionData } from "@/lib/study-cases";
 
 const questions: CaseQuestionData[] = [
@@ -45,7 +45,10 @@ export default function CastPainStudyCase() {
       <p style={{ color: "#334155", lineHeight: 1.65 }}>
         Quelques heures après la pose d’un plâtre pour une fracture de jambe, un adulte signale une douleur qui augmente malgré l’analgésie prescrite. Il ressent de nouveaux fourmillements aux orteils. Le pouls distal reste palpable.
       </p>
-      {questions.map(question => <CaseQuestion key={question.prompt} question={question} />)}
+      <ProgressiveClinicalCase questions={questions} updates={[
+        "À la réévaluation, la douleur augmente à l’étirement passif des orteils. Le pouls distal est toujours palpable.",
+        "L’équipe arrive pendant la réévaluation. Il faut lui transmettre les observations et la chronologie.",
+      ]} />
       <a href="https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Neurovascular_observations/" target="_blank" rel="noreferrer">
         Source clinique · Royal Children’s Hospital, surveillance neurovasculaire
       </a>

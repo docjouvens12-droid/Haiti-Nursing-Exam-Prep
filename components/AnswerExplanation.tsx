@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { courseForTopic } from "@/lib/study-review";
+import { courseForTopic, practiceForTopic } from "@/lib/study-review";
 import { answerLetters, parseExplanation, type AnswerLetter } from "@/lib/answer-explanation";
 
 type Question = {
@@ -28,6 +28,9 @@ export default function AnswerExplanation({ question, selected }: { question: Qu
       <details><summary>Voir les autres propositions</summary><ul>{answerLetters.filter(letter => letter !== selected && letter !== question.bonne_reponse && detail.options[letter]).map(letter => <li key={letter}><strong>{option(letter)}</strong> — {detail.options[letter]}</li>)}</ul></details>
     )}
     <Link href={courseForTopic(question.categorie, question.sous_categorie)}>Voir le cours</Link>
+    {question.categorie && question.sous_categorie && (
+      <Link href={practiceForTopic(question.categorie, question.sous_categorie, "nouvelles")}>Pratiquer d’autres questions sur ce thème</Link>
+    )}
     {detail.takeaway && <div><strong>À retenir</strong><p>{detail.takeaway}</p></div>}
   </div>;
 }

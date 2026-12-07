@@ -1,3 +1,4 @@
+import ProgressiveClinicalCase from "@/components/ProgressiveClinicalCase";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -20,7 +21,12 @@ export default async function ClinicalCasePage({ params }: { params: Promise<{ c
     <h1>{item.title}</h1>
     <article className={styles.card}>
       <p>{item.context}</p>
-      {item.questions.map(question => <CaseQuestion key={question.prompt} question={question} />)}
+      {item.id === "bilan-electrolytique"
+        ? <ProgressiveClinicalCase questions={item.questions} updates={[
+          "Au contrôle, les diarrhées persistent. La patiente signale une faiblesse nouvelle.",
+          "Les résultats sont confirmés par le laboratoire. L’équipe demande une transmission des valeurs et de l’évolution clinique.",
+        ]} />
+        : item.questions.map(question => <CaseQuestion key={question.prompt} question={question} />)}
       <div className={styles.links}>
         <Link href={item.course}>Voir le cours</Link>
         <a href={item.source} target="_blank" rel="noreferrer">Source clinique</a>

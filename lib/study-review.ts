@@ -1,7 +1,7 @@
 export function courseForTopic(category?: string | null, topic?: string | null) {
   const label = (topic ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const system = [
-    [/electrolyt|acido.bas|hydratation/, "equilibre-hydroelectrolytique"],
+    [/electrolyt|acido.bas|hydratation|kaliemi|natremi|potassium|sodium/, "equilibre-hydroelectrolytique"],
     [/cardiovasc|cardiaque/, "cardiovasculaire"],
     [/respiratoire/, "respiratoire"],
     [/neurolog/, "neurologie"],
